@@ -1,0 +1,17 @@
+{
+	"extends": "../../tsconfig.base.json",
+	"contentMappers": [
+		{
+			"package": "@vue/content-mapper",
+			"extensions": [".vue"],
+			"options": {
+				"languageFeatures": false,
+				"target": 99,
+				"strictVModel": false,
+				"vModelPropName": { "my-input": "value" }
+			}
+		}
+	],
+	"compilerOptions": { "allowJs": true, "checkJs": true },
+	"include": ["**/*"]
+}

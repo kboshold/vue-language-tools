@@ -38,6 +38,11 @@
 					"default": true,
 					"markdownDescription": "Report props and listeners that a component does not declare."
 				},
+				"strictVModel": {
+					"type": "boolean",
+					"default": true,
+					"markdownDescription": "Check the value that `v-model` writes back to its expression, on a component or on a tag in `vModelPropName`."
+				},
 				"inferComponentDollarEl": {
 					"type": "boolean",
 					"default": false,
@@ -167,7 +172,7 @@
 					"additionalProperties": {
 						"anyOf": [{ "type": "string" }, { "const": false }]
 					},
-					"markdownDescription": "Prop that a `v-model` without an argument binds, keyed by tag, or `false` to bind none and only check the expression on its own. Tags match in any casing (`MyInput` and `my-input` are the same), and entries are merged over the built-in rules, then overridden per file by an SFC root comment such as `<!-- @vModelPropName { \"my-input\": false } -->`.\n\nBuilt-in rules follow `@vue/compiler-dom`: `<textarea>`, `<select>` and text-like `<input>`s bind `value`; checkbox, radio, file and dynamic `:type` `<input>`s bind none; components bind `modelValue`. An entry of a native tag such as `textarea` does not apply to a component of the same name.\n\nCustom elements need an entry, e.g. `{ \"my-input\": \"value\", \"my-switch\": \"checked\" }`: `v-model` then checks the expression against that prop and checks writing the prop's type back to it, instead of listening to `update:modelValue`."
+					"markdownDescription": "Prop that a `v-model` without an argument binds, keyed by tag, or `false` to bind none and only check the expression on its own. Tags match in any casing (`MyInput` and `my-input` are the same), and entries are merged over the built-in rules, then overridden per file by an SFC root comment such as `<!-- @vModelPropName { \"my-input\": false } -->`.\n\nBuilt-in rules follow `@vue/compiler-dom`: `<textarea>`, `<select>` and text-like `<input>`s bind `value`; checkbox, radio, file and dynamic `:type` `<input>`s bind none; components bind `modelValue`. An entry of a native tag such as `textarea` does not apply to a component of the same name.\n\nCustom elements need an entry, e.g. `{ \"my-input\": \"value\", \"my-switch\": \"checked\" }`: `v-model` then checks the expression against that prop and checks writing the prop's type back to it (unless `strictVModel` is `false`), instead of listening to `update:modelValue`."
 				}
 			}
 		}

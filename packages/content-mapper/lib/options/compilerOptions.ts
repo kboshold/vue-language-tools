@@ -240,6 +240,7 @@ export function getDefaultCompilerOptions(
 		vapor: false,
 		fallthroughAttributes: false,
 		checkUnknownProps: true,
+		strictVModel: true,
 		checkRequiredFallthroughAttributes: false,
 		resolveStyleClassNames: 'scoped',
 		fallthroughComponentNames: [

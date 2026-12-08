@@ -141,6 +141,7 @@ its `options` gets the same language server behavior.
 | :--- | :--- | :--- | :--- |
 | `strictCssModules` | `boolean` | `false` | Strictly check CSS Modules class names. |
 | `checkUnknownProps` | `boolean` | `true` | Report props and listeners that a component does not declare. With `false` they are accepted, as with `checkUnknownProps` and `checkUnknownEvents` set to `false` in vue-tsc 3: declared props and emits keep their types and required props stay required. Overloaded function components and `<component :is>` unions whose members are all functions are still checked strictly. Native elements are not affected. |
+| `strictVModel` | `boolean` | `true` | Check the value that `v-model` writes back to its expression, on a component or on a tag in `vModelPropName`. With `false` it is not checked, as with `strictVModel: false` in vue-tsc 3. The value is still checked as a prop, and a readonly target, such as `props.value` or a `computed` without a setter, is still reported. |
 
 ### Advanced options
 

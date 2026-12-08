@@ -18,8 +18,7 @@ export enum OptionDiagnosticCode {
 /** Options removed in v4, reported with a migration hint instead of a plain unknown-option message. */
 const removedOptions: Record<string, string> = {
 	strictTemplates:
-		`Template checking now follows the TypeScript settings for the script's language. To accept props and listeners that a component does not declare, set \`checkUnknownProps: false\`.`,
-	strictVModel: `\`v-model\` is always checked strictly, so this option has no equivalent.`,
+		`Template checking now follows the TypeScript settings for the script's language. To accept props and listeners that a component does not declare, set \`checkUnknownProps: false\`; to skip the check of the value that \`v-model\` writes back, set \`strictVModel: false\`.`,
 	checkUnknownComponents:
 		`Unknown components are always reported; declare them in the \`GlobalComponents\` interface instead.`,
 	checkUnknownDirectives:

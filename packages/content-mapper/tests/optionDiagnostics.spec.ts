@@ -15,6 +15,7 @@ test('accepts every documented option', () => {
 			typesRoot: 'types',
 			jsxSlots: true,
 			checkUnknownProps: false,
+			strictVModel: false,
 			resolveStyleClassNames: 'scoped',
 			optionsWrapper: ['a', 'b'],
 			dataAttributes: ['data-*'],

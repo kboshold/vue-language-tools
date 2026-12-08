@@ -295,9 +295,15 @@ export function* generateModelEventExpression(
 		yield `)`;
 		yield boundary.end();
 		// Vue writes back what its `.number` modifier makes of the value (`.trim` keeps the type)
-		yield prop.modifiers.some(modifier => modifier.content === 'number')
-			? ` = ${names.looseToNumber}($event)${endOfLine}`
-			: ` = $event${endOfLine}`;
+		const value = prop.modifiers.some(modifier => modifier.content === 'number')
+			? `${names.looseToNumber}($event)`
+			: `$event`;
+		// without `strictVModel`, the written value is not checked against the target; `never` fits any target
+		yield options.vueCompilerOptions.strictVModel
+			? ` = ${value}${endOfLine}`
+			: isTsLang(options.scriptLang)
+			? ` = ${value} as never${endOfLine}`
+			: ` = /** @type {never} */ (${value})${endOfLine}`;
 		yield `}`;
 	}
 	else {

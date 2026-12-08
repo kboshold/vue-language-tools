@@ -116,6 +116,7 @@ export interface VueCompilerOptions {
 	 */
 	fallthroughAttributes: boolean;
 	checkUnknownProps: boolean;
+	strictVModel: boolean;
 	checkRequiredFallthroughAttributes: boolean;
 	resolveStyleClassNames: boolean | 'scoped';
 	fallthroughComponentNames: string[];
