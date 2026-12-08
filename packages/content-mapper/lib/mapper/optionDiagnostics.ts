@@ -18,8 +18,7 @@ export enum OptionDiagnosticCode {
 /** Options removed in v4, reported with a migration hint instead of a plain unknown-option message. */
 const removedOptions: Record<string, string> = {
 	strictTemplates:
-		`Template checking now follows the TypeScript settings for the script's language, so this option has no equivalent.`,
-	strictVModel: `\`v-model\` is always checked strictly, so this option has no equivalent.`,
+		`Template checking now follows the TypeScript settings for the script's language. To skip the check of the value that \`v-model\` writes back, set \`strictVModel: false\`.`,
 	checkRequiredFallthroughAttributes:
 		`A prop that the root of a component requires, and that the component neither passes it nor declares, is always required of whoever uses the component, so this option has no equivalent.`,
 	checkUnknownComponents:

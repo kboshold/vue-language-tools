@@ -14,6 +14,7 @@ test('accepts every documented option', () => {
 			lib: 'vue',
 			typesRoot: 'types',
 			jsxSlots: true,
+			strictVModel: false,
 			resolveStyleClassNames: 'scoped',
 			optionsWrapper: ['a', 'b'],
 			dataAttributes: ['data-*'],
