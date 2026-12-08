@@ -81,6 +81,7 @@ const raw = {
 	UnionToIntersection: '',
 	WithComponent: '',
 	WithDotValue: '',
+	WithExtension: '',
 	WriteBackValue: '',
 	// #endregion
 };

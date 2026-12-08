@@ -56,7 +56,7 @@ export function* generateComponent(
 		// a Vapor component takes the type of its slots, a VDOM component Vue's `SlotsType` of it
 		const type = isVapor
 			? getVaporSlotsType(options, slotsType)
-			: `import('${options.vueCompilerOptions.lib}').SlotsType<${slotsType}>`;
+			: `import('${options.vueCompilerOptions.lib}').SlotsType<${names.WithExtension}<${slotsType}, 'componentSlots'>>`;
 		yield `slots: ${asType(type, options.scriptLang)},${newLine}`;
 	}
 	for (const option of options.slots.componentOptions) {

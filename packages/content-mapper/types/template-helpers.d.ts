@@ -4,6 +4,7 @@ declare global {
 	// - `componentProps: T`: intersected into the props that a component call accepts (SFC, generic SFC, function,
 	//   class) and into its listeners; not into the props that fall through.
 	// - `elementAttrs: T`: intersected into the attributes of native elements.
+	// - `componentSlots: T`: intersected into the slots that a non-generic SFC takes from a parent.
 	// - `modelWriteBack: W`: the type the component `v-model` write-back is checked against (`$event as W`, or
 	//   `/** @type {W} */ ($event)` in JS SFCs).
 	interface VueTemplateExtensions {}

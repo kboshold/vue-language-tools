@@ -172,6 +172,7 @@ declare global {
 	interface VueTemplateExtensions {
 		componentProps: Record<string, unknown>;
 		elementAttrs: Record<string, unknown>;
+		componentSlots: Record<string, any>;
 		modelWriteBack: any;
 	}
 }
@@ -192,6 +193,7 @@ export {};
 | :--- | :--- |
 | `componentProps` | Added to the props that the template passes to a component: unknown props and listeners are accepted, declared props and emits keep their types. Props that fall through to the root of a component do not get it. |
 | `elementAttrs` | Added to the attributes of native elements: unknown attributes are accepted. |
+| `componentSlots` | Added to the slots of a non-generic SFC: unknown slots are accepted. With `any`, their props are `any`. |
 | `modelWriteBack` | A switch: with `any`, a component `v-model` accepts a target narrower than the emitted value. |
 | `GlobalComponents`, `GlobalDirectives` | Unknown components and directives are accepted. |
 

@@ -392,7 +392,8 @@ function* generateScriptWithExportDefault(
 	// the slots of a component that only `<script>` declares, as the slots option of its options
 	const slotsType = options.scriptSetup ? undefined : getSlotsType(options);
 	if (slotsType && componentOptions) {
-		const type = `import('${vueCompilerOptions.lib}').SlotsType<${slotsType}>`;
+		const type =
+			`import('${vueCompilerOptions.lib}').SlotsType<${names.WithExtension}<${slotsType}, 'componentSlots'>>`;
 		blockRewrite.insertAfter(componentOptions.args.start + 1, `${newLine}slots: ${asType(type, options.scriptLang)},`);
 	}
 
