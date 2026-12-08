@@ -162,6 +162,42 @@ comment does not set `target`, `typesRoot` or `plugins`; they stay as the entry 
 comment keeps the macro lists that the plugins of the entry add, and a macro list that it sets
 replaces them.
 
+## Template extensions
+
+Templates are checked strictly. A project that comes from vue-tsc 3 without `strictTemplates` can
+relax the checks with a `.d.ts` file that the project includes:
+
+```ts
+declare global {
+	interface VueTemplateExtensions {
+		componentProps: Record<string, unknown>;
+		elementAttrs: Record<string, unknown>;
+	}
+}
+
+declare module 'vue' {
+	interface GlobalComponents {
+		[name: string]: unknown;
+	}
+	interface GlobalDirectives {
+		[name: string]: import('vue').Directive;
+	}
+}
+
+export {};
+```
+
+| Declaration | Effect |
+| :--- | :--- |
+| `componentProps` | Added to the props that the template passes to a component: unknown props and listeners are accepted, declared props and emits keep their types. Props that fall through to the root of a component do not get it. |
+| `elementAttrs` | Added to the attributes of native elements: unknown attributes are accepted. |
+| `GlobalComponents`, `GlobalDirectives` | Unknown components and directives are accepted. |
+
+Each declaration works on its own, and a narrower type relaxes less, e.g.
+`` componentProps: { [K: `on${Capitalize<string>}`]: unknown } `` accepts unknown listeners only.
+A member may be optional (`componentProps?: ...`); a misspelled member has no effect. Without the
+declarations, nothing changes.
+
 ## Plugins
 
 A `plugins` entry names a module, resolved from the directory of the tsconfig (the working directory

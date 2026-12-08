@@ -1,4 +1,15 @@
 declare global {
+	// Opt-in loosening of template checks, augmented by consumers. Each member may be declared optional; an absent
+	// member changes nothing.
+	// - `componentProps: T`: intersected into the props that a component call accepts (SFC, generic SFC, function,
+	//   class) and into its listeners; not into the props that fall through.
+	// - `elementAttrs: T`: intersected into the attributes of native elements.
+	interface VueTemplateExtensions {}
+	type __VLS_Extension<K extends string> = K extends keyof VueTemplateExtensions
+		? Exclude<VueTemplateExtensions[K], undefined>
+		: unknown;
+	// Keeps `T` as written when the member is absent (`T & unknown` changes how messages display `T`).
+	type __VLS_WithExtension<T, K extends string> = unknown extends __VLS_Extension<K> ? T : T & __VLS_Extension<K>;
 	// The binding fields that the template does not write. A directive without a value is not checked against its
 	// value type (libraries document the valueless form while typing the value without `undefined`); a written value
 	// replaces this field and is checked.
@@ -124,7 +135,7 @@ declare global {
 		: __VLS_IsFunction<Emits, Event> extends true ? { [K in onEvent]?: Emits[Event & keyof Emits] }
 		: __VLS_IsFunction<Emits, CamelizedEvent> extends true ? { [K in onEvent]?: Emits[CamelizedEvent & keyof Emits] }
 		: __VLS_IsFunction<Emits, HyphenatedEvent> extends true ? { [K in onEvent]?: Emits[HyphenatedEvent & keyof Emits] }
-		: Props;
+		: __VLS_WithExtension<Props, 'componentProps'>;
 	// the rest parameter `$event` of an inline handler is destructured from, as if it were contextually typed by `T[K]`:
 	// the parameters of the handler (`[undefined?]` for none), or `any[]` without one handler signature
 	// (no such property, or overloads or union members of different parameters);
@@ -233,26 +244,79 @@ declare global {
 	// A component of several members (`:is="cond ? Comp : 'span'"`) is one function taking the props of any member:
 	// a call of a union of functions would intersect their parameters and require the props of every member. A
 	// component of one member keeps its own signature, with its type parameters.
+	// `componentProps` is applied here only, to the signature the template calls:
+	// - an overloaded function keeps its signatures and gets each of its last four again with it, type parameters
+	//   replaced by their constraints;
+	// - another function (generic SFC or plain function) keeps its type parameters through higher-order inference;
+	// - a class component or a union of members gets it in its one signature.
+	function __VLS_asFunctionalComponent0<T>(
+		t: T & ([__VLS_Overloads<T>] extends [never] ? never : unknown),
+		instance: any,
+	): T & __VLS_Overloads<T>;
+	function __VLS_asFunctionalComponent0<P, A extends any[], R>(
+		t: unknown extends __VLS_Extension<'componentProps'> ? never : (props: P, ...args: A) => R,
+		instance: any,
+	): (props: P & __VLS_Extension<'componentProps'>, ...args: A) => R;
 	function __VLS_asFunctionalComponent0<T, K>(
 		t: T,
 		instance: K,
 	): true extends __VLS_IsUnion<T> ? __VLS_OneSignature<__VLS_AsFunctionalComponent<T, K>>
-		: __VLS_AsFunctionalComponent<T, K>;
+		: __VLS_WithExtensionParam<__VLS_AsFunctionalComponent<T, K>>;
+	// With `componentProps`, the last four signatures of an overloaded function with it; else `never`. With five or
+	// more, the earlier signatures stay as declared, without it. Inference fills the targets before the first signature
+	// with the first one, so one signature fills all four.
+	type __VLS_Overloads<T> = unknown extends __VLS_Extension<'componentProps'> ? never
+		: true extends __VLS_IsUnion<T> ? never
+		: T extends {
+			(...args: infer A1): infer R1;
+			(...args: infer A2): infer R2;
+			(...args: infer A3): infer R3;
+			(...args: infer A4): infer R4;
+		} // pairwise equal: one signature, not overloaded
+			? [A1, A2, A3, A2, A3, A4] extends [A2, A3, A4, A1, A2, A3] ? never
+			:
+				& __VLS_WithExtensionParam<(...args: A1) => R1>
+				& __VLS_WithExtensionParam<(...args: A2) => R2>
+				& __VLS_WithExtensionParam<(...args: A3) => R3>
+				& __VLS_WithExtensionParam<(...args: A4) => R4>
+		: never;
+	type __VLS_WithExtensionParam<F> = unknown extends __VLS_Extension<'componentProps'> ? F
+		: F extends (props: infer P, ...args: infer A) => infer R
+			? (props: P & __VLS_Extension<'componentProps'>, ...args: A) => R
+		: F;
 	// Distributes over the members of `T`.
 	type __VLS_AsFunctionalComponent<T, K> = T extends new(...args: any) => any ? __VLS_FunctionalComponent<K>
 		: T extends () => any ? (props: {}, ctx?: any) => ReturnType<T>
 		: T extends (...args: any) => any ? T
 		: __VLS_FunctionalComponent<{}>;
 	type __VLS_OneSignature<F> = (
-		props: F extends (props: infer Props, ...args: any) => any ? Props : never,
+		props: unknown extends __VLS_Extension<'componentProps'>
+			? F extends (props: infer Props, ...args: any) => any ? Props : never
+			: __VLS_UnionMemberProps<F, F>,
 		ctx?: any,
 	) => F extends (...args: any) => infer R ? R : never;
+	// With `componentProps`, as vue-tsc 3: a component member gets it; a function member gets it with the props that
+	// another member declares typed as there, so a wrong value for those is not accepted by the function member.
+	type __VLS_UnionMemberProps<F, All> = F extends (props: infer Props, ...args: any) => infer R
+		? __VLS_IsComponentMember<R> extends true ? __VLS_WithExtension<Props, 'componentProps'>
+		: Props & __VLS_Extension<'componentProps'> & __VLS_MemberProps<All, keyof Props>
+		: never;
+	// A component member returns `{ __ctx?: ... }` (`__VLS_FunctionalComponent`); a function may return `any`.
+	type __VLS_IsComponentMember<R> = 0 extends 1 & R ? false : '__ctx' extends keyof R ? true : false;
+	// The props that the members `F` declare besides `Own`, typed as there (index signatures left out).
+	type __VLS_MemberProps<F, Own> = {
+		[
+			K in Exclude<F extends (props: infer P, ...args: any) => any ? keyof P : never, Own> as string extends K ? never
+				: number extends K ? never
+				: K
+		]?: F extends (props: infer P, ...args: any) => any ? K extends keyof P ? P[K] : never : never;
+	};
 	type __VLS_IsUnion<T, U = T> = T extends any ? [U] extends [T] ? false : true : never;
 	type __VLS_PadArgs<A extends any[]> = A extends [any, ...infer Rest] ? [any, ...__VLS_PadArgs<Rest>] : [];
 	function __VLS_functionalComponentArgsRest<T extends (...args: any) => any>(
 		t: T,
 	): __VLS_PadArgs<Parameters<T> extends [any, ...infer Rest] ? Rest : []>;
-	function __VLS_asFunctionalElement0<T>(tag: T, endTag?: T): (attrs: T) => void;
+	function __VLS_asFunctionalElement0<T>(tag: T, endTag?: T): (attrs: T & __VLS_Extension<'elementAttrs'>) => void;
 	function __VLS_asFunctionalSlot<S>(
 		slot: S,
 	): S extends (...args: any) => any ? (S extends () => infer R ? (props: {}) => R : S)
