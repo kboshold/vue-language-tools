@@ -296,7 +296,9 @@ export function* generateModelEventExpression(
 		// Vue writes back what its `.number` modifier makes of the value (`.trim` keeps the type)
 		yield prop.modifiers.some(modifier => modifier.content === 'number')
 			? ` = ${names.looseToNumber}($event)${endOfLine}`
-			: ` = $event${endOfLine}`;
+			: isTsLang(options.scriptLang)
+			? ` = $event as ${names.WriteBackValue}<typeof $event>${endOfLine}`
+			: ` = /** @type {${names.WriteBackValue}<typeof $event>} */ ($event)${endOfLine}`;
 		yield `}`;
 	}
 	else {

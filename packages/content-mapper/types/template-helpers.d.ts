@@ -4,7 +4,12 @@ declare global {
 	// - `componentProps: T`: intersected into the props that a component call accepts (SFC, generic SFC, function,
 	//   class) and into its listeners; not into the props that fall through.
 	// - `elementAttrs: T`: intersected into the attributes of native elements.
+	// - `modelWriteBack: W`: the type the component `v-model` write-back is checked against (`$event as W`, or
+	//   `/** @type {W} */ ($event)` in JS SFCs).
 	interface VueTemplateExtensions {}
+	type __VLS_WriteBackValue<T> = 'modelWriteBack' extends keyof VueTemplateExtensions
+		? VueTemplateExtensions extends { modelWriteBack?: infer W } ? W : T
+		: T;
 	type __VLS_Extension<K extends string> = K extends keyof VueTemplateExtensions
 		? Exclude<VueTemplateExtensions[K], undefined>
 		: unknown;

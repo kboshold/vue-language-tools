@@ -172,6 +172,7 @@ declare global {
 	interface VueTemplateExtensions {
 		componentProps: Record<string, unknown>;
 		elementAttrs: Record<string, unknown>;
+		modelWriteBack: any;
 	}
 }
 
@@ -191,12 +192,16 @@ export {};
 | :--- | :--- |
 | `componentProps` | Added to the props that the template passes to a component: unknown props and listeners are accepted, declared props and emits keep their types. Props that fall through to the root of a component do not get it. |
 | `elementAttrs` | Added to the attributes of native elements: unknown attributes are accepted. |
+| `modelWriteBack` | A switch: with `any`, a component `v-model` accepts a target narrower than the emitted value. |
 | `GlobalComponents`, `GlobalDirectives` | Unknown components and directives are accepted. |
 
 Each declaration works on its own, and a narrower type relaxes less, e.g.
 `` componentProps: { [K: `on${Capitalize<string>}`]: unknown } `` accepts unknown listeners only.
 A member may be optional (`componentProps?: ...`); a misspelled member has no effect. Without the
 declarations, nothing changes.
+
+Unlike vue-tsc 3, a component `v-model` on a readonly target, such as a `computed` without a setter,
+is still reported (TS2540). Bind it one way instead: `:model-value` and `@update:model-value`.
 
 ## Plugins
 
