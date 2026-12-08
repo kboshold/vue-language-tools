@@ -887,6 +887,9 @@
 			"path": "./slots/tsconfig.json"
 		},
 		{
+			"path": "./strictVModel/tsconfig.json"
+		},
+		{
 			"path": "./template-function-scope/tsconfig.json"
 		},
 		{
