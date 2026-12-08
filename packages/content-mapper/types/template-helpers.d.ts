@@ -238,11 +238,41 @@ declare global {
 		instance: K,
 	): true extends __VLS_IsUnion<T> ? __VLS_OneSignature<__VLS_AsFunctionalComponent<T, K>>
 		: __VLS_AsFunctionalComponent<T, K>;
+	// `checkUnknownProps: false`: the props also take `Record<string, unknown>`. A function gets it through
+	// higher-order inference, which keeps its type parameters; an overloaded one keeps its signatures without it
+	// (inference would take the last one), and so does a function member of a union. A constructor and a function
+	// without a required props parameter take the same path as with `checkUnknownProps: true`.
+	function __VLS_asFunctionalComponent1<T, K>(
+		t: T & ([T] extends [new(...args: any) => any] ? unknown : [T] extends [() => any] ? unknown : never),
+		instance: K,
+	): __VLS_AsFunctionalComponentLoose<T, K>;
+	function __VLS_asFunctionalComponent1<T>(
+		t: T & (__VLS_IsOverloaded<T> extends true ? unknown : never),
+		instance: any,
+	): T;
+	function __VLS_asFunctionalComponent1<P, A extends any[], R>(
+		t: (props: P, ...args: A) => R,
+		instance: any,
+	): (props: P & Record<string, unknown>, ...args: A) => R;
+	function __VLS_asFunctionalComponent1<T, K>(
+		t: T,
+		instance: K,
+	): __VLS_AsFunctionalComponentLoose<T, K>;
+	type __VLS_AsFunctionalComponentLoose<T, K> = true extends __VLS_IsUnion<T>
+		? __VLS_OneSignature<__VLS_AsFunctionalComponent<T, K, Record<string, unknown>>>
+		: __VLS_AsFunctionalComponent<T, K> extends (props: infer P, ctx?: infer C) => infer R
+			? (props: P & Record<string, unknown>, ctx?: C) => R
+		: never;
 	// Distributes over the members of `T`.
-	type __VLS_AsFunctionalComponent<T, K> = T extends new(...args: any) => any ? __VLS_FunctionalComponent<K>
+	type __VLS_AsFunctionalComponent<T, K, P = {}> = T extends new(...args: any) => any ? __VLS_FunctionalComponent<K, P>
 		: T extends () => any ? (props: {}, ctx?: any) => ReturnType<T>
 		: T extends (...args: any) => any ? T
-		: __VLS_FunctionalComponent<{}>;
+		: __VLS_FunctionalComponent<{}, P>;
+	// Inference fills the first targets with the first signature when there are fewer.
+	type __VLS_IsOverloaded<T> = T extends
+		{ (...args: infer A1): any; (...args: infer A2): any; (...args: infer A3): any }
+		? [A1, A2, A3] extends [A2, A3, A1] ? false : true
+		: false;
 	type __VLS_OneSignature<F> = (
 		props: F extends (props: infer Props, ...args: any) => any ? Props : never,
 		ctx?: any,

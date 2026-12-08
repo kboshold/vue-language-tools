@@ -33,6 +33,11 @@
 					"default": false,
 					"markdownDescription": "Strict type checking of CSS modules."
 				},
+				"checkUnknownProps": {
+					"type": "boolean",
+					"default": true,
+					"markdownDescription": "Report props and listeners that a component does not declare."
+				},
 				"inferComponentDollarEl": {
 					"type": "boolean",
 					"default": false,

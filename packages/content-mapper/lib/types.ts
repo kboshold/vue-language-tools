@@ -115,6 +115,7 @@ export interface VueCompilerOptions {
 	 * `<!-- @fallthroughAttributes true -->`; the value of the project options has no effect.
 	 */
 	fallthroughAttributes: boolean;
+	checkUnknownProps: boolean;
 	checkRequiredFallthroughAttributes: boolean;
 	resolveStyleClassNames: boolean | 'scoped';
 	fallthroughComponentNames: string[];

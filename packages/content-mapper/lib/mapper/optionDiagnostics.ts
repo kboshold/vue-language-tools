@@ -18,14 +18,13 @@ export enum OptionDiagnosticCode {
 /** Options removed in v4, reported with a migration hint instead of a plain unknown-option message. */
 const removedOptions: Record<string, string> = {
 	strictTemplates:
-		`Template checking now follows the TypeScript settings for the script's language, so this option has no equivalent.`,
+		`Template checking now follows the TypeScript settings for the script's language. To accept props and listeners that a component does not declare, set \`checkUnknownProps: false\`.`,
 	strictVModel: `\`v-model\` is always checked strictly, so this option has no equivalent.`,
 	checkUnknownComponents:
 		`Unknown components are always reported; declare them in the \`GlobalComponents\` interface instead.`,
 	checkUnknownDirectives:
 		`Unknown directives are always reported; declare them in the \`GlobalDirectives\` interface instead.`,
-	checkUnknownEvents: `Unknown events are always reported, so this option has no equivalent.`,
-	checkUnknownProps: `Unknown props are always reported, so this option has no equivalent.`,
+	checkUnknownEvents: `Unknown listeners follow \`checkUnknownProps\`; set that option instead.`,
 	extensions: `Set \`extensions\` on the \`contentMappers\` entry instead.`,
 	skipTemplateCodegen: `The template is always generated and type-checked, so this option has no equivalent.`,
 	resolveStyleImports:

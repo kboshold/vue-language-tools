@@ -632,6 +632,12 @@
 			"path": "./#6377/tsconfig.json"
 		},
 		{
+			"path": "./#6416/tsconfig.json"
+		},
+		{
+			"path": "./#6416_fallthrough/tsconfig.json"
+		},
+		{
 			"path": "./#6423/tsconfig.json"
 		},
 		{

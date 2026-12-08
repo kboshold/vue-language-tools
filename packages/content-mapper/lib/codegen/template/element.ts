@@ -211,9 +211,9 @@ export function* generateComponent(
 	//   type (`any` for `DefineComponent`), so function expressions report implicit `any`, and typing it like
 	//   `$props` instead would report every props error a second time. The copy is not mapped to the template.
 	yield `// @ts-ignore${newLine}`;
-	yield `const ${functionalVar} = ${names.asFunctionalComponent0}(${componentVar}, new (${
-		asType(`${names.Constructable}<typeof ${componentVar}>`, options.scriptLang)
-	})({${newLine}`;
+	yield `const ${functionalVar} = ${
+		options.vueCompilerOptions.checkUnknownProps ? names.asFunctionalComponent0 : names.asFunctionalComponent1
+	}(${componentVar}, new (${asType(`${names.Constructable}<typeof ${componentVar}>`, options.scriptLang)})({${newLine}`;
 	// unmapped copy for inference only
 	yield propsStr;
 	yield `}))${endOfLine}`;

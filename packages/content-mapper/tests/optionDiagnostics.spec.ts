@@ -14,6 +14,7 @@ test('accepts every documented option', () => {
 			lib: 'vue',
 			typesRoot: 'types',
 			jsxSlots: true,
+			checkUnknownProps: false,
 			resolveStyleClassNames: 'scoped',
 			optionsWrapper: ['a', 'b'],
 			dataAttributes: ['data-*'],
@@ -23,6 +24,16 @@ test('accepts every documented option', () => {
 		}),
 		[],
 	);
+});
+
+test('points checkUnknownEvents to checkUnknownProps', () => {
+	const diagnostics = toOptionDiagnostics({ checkUnknownEvents: true, checkUnknownProps: 'no' });
+	assert.deepStrictEqual(diagnostics.map(({ path, code }) => ({ path, code })), [
+		{ path: ['checkUnknownEvents'], code: OptionDiagnosticCode.RemovedOption },
+		{ path: ['checkUnknownProps'], code: OptionDiagnosticCode.InvalidOptionType },
+	]);
+	assert.ok(diagnostics[0]!.messageText.includes('Unknown listeners follow `checkUnknownProps`'));
+	assert.strictEqual(diagnostics[1]!.messageText, `Option 'checkUnknownProps' requires a boolean.`);
 });
 
 test('reports options removed in v4 with a migration hint', () => {

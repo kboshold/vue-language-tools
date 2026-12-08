@@ -115,10 +115,11 @@ export function* generateElementEvents(
 
 	for (const { propPrefix, emitPrefix, propName, emitName, items } of Object.values(definitions)) {
 		const eventVar = ctx.getInternalVariable();
-		const eventType =
-			`Partial<${names.ResolveEvent}<typeof ${getPropsVar()}, typeof ${emitsVar}, '${propName}', '${emitName}', '${
-				camelize(emitName)
-			}', '${hyphenate(emitName)}'>>`;
+		const eventType = `${
+			options.vueCompilerOptions.checkUnknownProps ? '' : 'Record<string, unknown> & '
+		}Partial<${names.ResolveEvent}<typeof ${getPropsVar()}, typeof ${emitsVar}, '${propName}', '${emitName}', '${
+			camelize(emitName)
+		}', '${hyphenate(emitName)}'>>`;
 		if (isTsLang(options.scriptLang)) {
 			yield `const ${eventVar}: ${eventType} = {${newLine}`;
 		}

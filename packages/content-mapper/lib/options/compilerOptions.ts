@@ -239,6 +239,7 @@ export function getDefaultCompilerOptions(
 		inferTemplateDollarSlots: false,
 		vapor: false,
 		fallthroughAttributes: false,
+		checkUnknownProps: true,
 		checkRequiredFallthroughAttributes: false,
 		resolveStyleClassNames: 'scoped',
 		fallthroughComponentNames: [

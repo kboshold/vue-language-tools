@@ -3,7 +3,7 @@ exports[`content mapper fixtures 1`] = `
 `;
 
 exports[`content mapper fixtures 2`] = `
-"test-workspace/content-mapper-options/tsconfig.json(12,24): error vue2: Option 'strictTemplates' was removed in v4. Template checking now follows the TypeScript settings for the script's language, so this option has no equivalent.\\ntest-workspace/content-mapper-options/tsconfig.json(13,17): error vue3: Option 'jsxSlots' requires a boolean.\\ntest-workspace/content-mapper-options/tsconfig.json(14,22): error vue1: Unknown option 'unknownOption'."
+"test-workspace/content-mapper-options/tsconfig.json(12,24): error vue2: Option 'strictTemplates' was removed in v4. Template checking now follows the TypeScript settings for the script's language. To accept props and listeners that a component does not declare, set \`checkUnknownProps: false\`.\\ntest-workspace/content-mapper-options/tsconfig.json(13,17): error vue3: Option 'jsxSlots' requires a boolean.\\ntest-workspace/content-mapper-options/tsconfig.json(14,22): error vue1: Unknown option 'unknownOption'."
 `;
 
 exports[`content mapper fixtures 3`] = `

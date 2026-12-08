@@ -33,6 +33,7 @@ const raw = {
 	// #region template helpers
 	asDefaultFactory: '',
 	asFunctionalComponent0: '',
+	asFunctionalComponent1: '',
 	asFunctionalDirective: '',
 	asFunctionalElement0: '',
 	asFunctionalSlot: '',

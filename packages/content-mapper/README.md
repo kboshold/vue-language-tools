@@ -140,6 +140,7 @@ its `options` gets the same language server behavior.
 | Option | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `strictCssModules` | `boolean` | `false` | Strictly check CSS Modules class names. |
+| `checkUnknownProps` | `boolean` | `true` | Report props and listeners that a component does not declare. With `false` they are accepted, as with `checkUnknownProps` and `checkUnknownEvents` set to `false` in vue-tsc 3: declared props and emits keep their types and required props stay required. Overloaded function components and `<component :is>` unions whose members are all functions are still checked strictly. Native elements are not affected. |
 
 ### Advanced options
 
