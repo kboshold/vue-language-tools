@@ -79,8 +79,11 @@ declare global {
 		): { [X in W as __VLS_FtOtherForm<X>]: X } & { [X in W]: __VLS_FtOtherForm<X> };
 		// The props of a component with what it takes besides them. Overloads, not a conditional type of the function,
 		// so that a generic component keeps its type parameters; one that declares its attributes is left as it is, and so
-		// is one of several call signatures, which the inference of the last overload would reduce to its last one.
+		// is one of several call signatures, which the inference of the last overload would reduce to its last one. A union
+		// is left as it is too: any attribute beside the props of all members would accept a wrong prop for one member as
+		// an attribute of another. Its members that are no functions take theirs (`__VLS_FtExtra`).
 		function withAttrs<F>(component: __VLS_DeclaresAttrs, f: F): F;
+		function withAttrs<C, F>(component: C & (true extends __VLS_IsUnion<C> ? unknown : never), f: F): F;
 		function withAttrs<F>(
 			component: unknown,
 			f: F & (__VLS_IsOverloaded<F> extends true ? unknown : never),

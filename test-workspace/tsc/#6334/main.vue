@@ -10,6 +10,7 @@ import Setup from './Setup.vue';
 
 function onClick() {}
 const text = ref('');
+const many = ref(true);
 </script>
 
 <template>
@@ -54,6 +55,13 @@ const text = ref('');
 	<Setup label="a" v-model:count="text" />
 	<!-- @vue-expect-error -->
 	<Overloaded kind="a" :b="1" />
+
+	<!-- of a union of components, the props of each member are checked; a function member takes no attributes -->
+	<component :is="many ? Setup : Weak" label="a" id="x" />
+	<!-- @vue-expect-error -->
+	<component :is="many ? Setup : Weak" label="a" :count="'one'" />
+	<!-- @vue-expect-error -->
+	<component :is="many ? Options : Weak" :label="1" />
 
 	<!-- what a component does not declare is checked against its root -->
 	<Opted label="a" type="button" @click="onClick" />
