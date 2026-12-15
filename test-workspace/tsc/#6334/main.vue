@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { exactType } from '../shared';
-import { GenericFunction, Overloaded, Plain, Typed, Weak } from './functional';
+import { GenericFunction, Overloaded, Plain, Repeated, Typed, Weak } from './functional';
 import Generic from './Generic.vue';
 import { Library } from './library';
 import Opted from './Opted.vue';
@@ -27,6 +27,8 @@ const many = ref(true);
 	<Teleport to="body" @event-does-not-exist="onClick" />
 	<Overloaded kind="a" a="x" />
 	<Overloaded kind="b" :b="1" />
+	<Repeated label="a" />
+	<Repeated :count="1" />
 
 	<!-- what a component declares is still checked, with an undeclared attribute beside it or not -->
 	<!-- @vue-expect-error -->
@@ -55,6 +57,8 @@ const many = ref(true);
 	<Setup label="a" v-model:count="text" />
 	<!-- @vue-expect-error -->
 	<Overloaded kind="a" :b="1" />
+	<!-- @vue-expect-error -->
+	<Repeated :count="'one'" />
 
 	<!-- of a union of components, the props of each member are checked; a function member takes no attributes -->
 	<component :is="many ? Setup : Weak" label="a" id="x" />

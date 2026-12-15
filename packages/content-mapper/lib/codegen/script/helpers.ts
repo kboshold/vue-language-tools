@@ -103,7 +103,7 @@ export const helpers: Record<string, string> = {
 	__VLS_OneSignature: "type __VLS_OneSignature<F> = (props: F extends (props: infer Props, ...args: any) => any ? Props : never, ctx?: any) => F extends (...args: any) => infer R ? R : never;",
 	__VLS_IsUnion: "type __VLS_IsUnion<T, U = T> = T extends any ? [U] extends [T] ? false : true : never;",
 	__VLS_DeclaresAttrs: "type __VLS_DeclaresAttrs = { readonly __fallthroughAttributes?: true };",
-	__VLS_IsOverloaded: "type __VLS_IsOverloaded<F> = F extends { (...args: infer A1): any; (...args: infer A2): any } ? [A1, A2] extends [A2, A1] ? false : true : false;",
+	__VLS_IsOverloaded: "type __VLS_IsOverloaded<F> = F extends { (...args: infer A1): any; (...args: infer A2): any; (...args: infer A3): any } ? [A1, A2, A3] extends [A2, A3, A1] ? false : true : false;",
 	__VLS_PadArgs: "type __VLS_PadArgs<A extends any[]> = A extends [any, ...infer Rest] ? [any, ...__VLS_PadArgs<Rest>] : [];",
 	__VLS_Unwrap: "type __VLS_Unwrap<T, Ref> = T extends Ref & { value: infer V } ? V : T;",
 	__VLS_WithDotValueOf: "type __VLS_WithDotValueOf<T, Ref, NonRef> = T extends Ref ? T : { value: NonRef };",

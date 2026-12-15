@@ -9,3 +9,9 @@ export function Overloaded(props: { kind: 'b'; b: number }): VNode;
 export function Overloaded(props: { kind: string }) {
 	return h('div', props.kind);
 }
+export function Repeated(props: { label: string }): VNode;
+export function Repeated(props: { count: number }): VNode;
+export function Repeated(props: { count: number }): VNode;
+export function Repeated(props: { label: string } | { count: number }) {
+	return h('div', JSON.stringify(props));
+}

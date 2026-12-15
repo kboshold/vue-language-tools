@@ -621,9 +621,11 @@ type __VLS_OneSignature<F> = (
 ) => F extends (...args: any) => infer R ? R : never;
 type __VLS_IsUnion<T, U = T> = T extends any ? [U] extends [T] ? false : true : never;
 type __VLS_DeclaresAttrs = { readonly __fallthroughAttributes?: true };
-// Whether `F` has call signatures of different parameters; inferring from two signatures pairs them with its last two.
-type __VLS_IsOverloaded<F> = F extends { (...args: infer A1): any; (...args: infer A2): any }
-	? [A1, A2] extends [A2, A1] ? false : true
+// Whether `F` has call signatures of different parameters. Inference pairs the targets with the last signatures of
+// `F`, and fills the first targets with the first signature when there are fewer: three targets also tell a function
+// whose last two signatures are the same.
+type __VLS_IsOverloaded<F> = F extends { (...args: infer A1): any; (...args: infer A2): any; (...args: infer A3): any }
+	? [A1, A2, A3] extends [A2, A3, A1] ? false : true
 	: false;
 type __VLS_PadArgs<A extends any[]> = A extends [any, ...infer Rest] ? [any, ...__VLS_PadArgs<Rest>] : [];
 // What the template reads of a setup binding: a ref unwraps to its value.
